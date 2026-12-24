@@ -1,16 +1,20 @@
 <template xmlns="http://www.w3.org/1999/html">
-  <div class="relative overflow-x-hidden text-slate-900 transition-colors duration-300 dark:text-white">
+  <div
+    class="relative overflow-x-hidden text-slate-900 transition-colors duration-300 dark:text-white">
     <!-- PixiJS 容器 -->
     <div ref="pixiContainer" class="fixed inset-0"></div>
 
     <!-- 各個區塊組件化 -->
     <section
-      class="hero-section relative z-10 flex min-h-screen flex-col items-center justify-center text-center"
-    >
+      class="hero-section relative z-10 flex min-h-screen flex-col items-center justify-center text-center">
       <!-- ... Hero 內容 ... -->
       <div class="reveal-content">
         <h1 ref="title" class="mb-4 px-4 text-4xl font-bold opacity-0 md:text-6xl md:leading-tight">
-          Hi, I'm <span class="text-blue-500">Benson</span>,<br />A Full-Stack Programmer
+          Hi, I'm
+          <span class="text-blue-500">Benson</span>
+          ,
+          <br />
+          A Full-Stack Programmer
         </h1>
         <p ref="subtitle" class="mb-8 text-xl text-slate-500 opacity-0 dark:text-slate-400">
           with over 12 years of coding experience.
@@ -18,12 +22,15 @@
         <div ref="cta" class="opacity-0">
           <router-link
             to="/about"
-            class="rounded-full bg-blue-600 px-8 py-3 font-semibold transition-transform hover:scale-105 active:scale-95"
-          >
+            class="rounded-full bg-blue-600 px-8 py-3 font-semibold transition-transform hover:scale-105 active:scale-95">
             Explore More
           </router-link>
         </div>
       </div>
+    </section>
+
+    <section class="relative z-10 flex h-screen items-center justify-center">
+      <PixiContainer :pixiApp="Pixi3DApp" />
     </section>
 
     <ProjectsPreview :projects="projects" />
@@ -46,6 +53,9 @@ import { Application, Container, Graphics } from 'pixi.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ProjectsPreview from '@/components/ProjectsPreview.vue'
+// import PixiApp from '@/components/pixijs/PixiApp.ts'
+import Pixi3DApp from '@/components/pixijs/Pixi3DApp.ts'
+import PixiContainer from '@/components/pixijs/PixiContainer.vue'
 
 // 註冊 ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
@@ -74,12 +84,12 @@ const projects = [
   },
 ]
 
-const pixiContainer = ref<HTMLElement | null>(null)
+const pixiContainer2 = ref<HTMLElement | null>(null)
 const title = ref<HTMLElement | null>(null)
 const subtitle = ref<HTMLElement | null>(null)
 const cta = ref<HTMLElement | null>(null)
 // 開啟
-const pixiEnabled: boolean = true;
+const pixiEnabled: boolean = true
 let app: Application | null = null
 let ctx: gsap.Context | null = null
 
@@ -156,8 +166,8 @@ const setupPixijs = async () => {
   })
 
   app.ticker.maxFPS = 30
-  if (pixiContainer.value) {
-    pixiContainer.value.appendChild(app.canvas)
+  if (pixiContainer2.value) {
+    pixiContainer2.value.appendChild(app.canvas)
   }
 
   // 2. 繪製導線與粒子
