@@ -38,10 +38,18 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     ["霧峰", 108],
     ["大里", 107]
   ])
-
+  // 價格/萬
+  const priceRange = {
+    min: 400,
+    max: 1000,
+  }
+  // 房數
+  const rooms = [2, 3];
+  // 單價
+  const unitprice = [20, 30]
 
   const section = District.values().toArray().join(',');
-  const baseUrl = `https://sale.591.com.tw/?regionid=8&section=${ section }&price=400_1000&houseage=0_5,5_10,10_20&shType=list&pattern=2`;
+  const baseUrl = `https://sale.591.com.tw/?regionid=8&unitprice=${ unitprice.join("_") }&section=${ section }&price=${priceRange.min}_${priceRange.max}&houseage=0_5,5_10,10_20&shType=list&pattern=${ rooms.join(",") }`;
 
   let firstRow = 0;
   let allHouses = [];
@@ -136,7 +144,12 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
           const tagNodes = item.querySelectorAll('.tags-row__item');
           const tags = Array.from(tagNodes).map(node => node.innerText.trim());
 
-          const has2F = skip2F && attrs.some(item => item.includes("2F/") || item.includes("1F/") || item.includes("套房"));
+          const has2F =
+            (skip2F &&
+              attrs.some(
+                (item) => item.includes('2F/') || item.includes('1F/') || item.includes('套房'),
+              )) ||
+            title.includes('套房')
 
           if (title && price && !skip.includes(community) && !has2F) {
             results.push({
