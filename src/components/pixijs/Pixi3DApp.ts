@@ -11,6 +11,7 @@ import {
 import { OrbitCamera } from '@pixi/3d/extras'
 import { Settings } from '@/components/pixijs/Settings.ts'
 import { Car } from '@/components/pixijs/Car.ts'
+import { Heartbeat } from '@/components/pixijs/Heartbeat.ts'
 
 class Pixi3DApp extends Application {
   // 介面層
@@ -25,6 +26,8 @@ class Pixi3DApp extends Application {
   private keys = new Set<string>()
   // 物理引擎
   private world?: RAPIER.World
+  // 心跳更新
+  private heartbeat: Heartbeat = new Heartbeat(this);
 
   constructor() {
     console.log('Create PixiEvent')
@@ -77,6 +80,8 @@ class Pixi3DApp extends Application {
   public async createScene() {
     const view3d = this.createView3D()
 
+    this.heartbeat.start();
+
     // Light
     await this.createLights()
 
@@ -121,6 +126,7 @@ class Pixi3DApp extends Application {
     view3d.root.addChild(sun)
 
     sun.lookAt({ x: 0, y: 0, z: 0 })
+    sun.shadow.cascades = 3
 
     // 環境光
     const ambientLight = new AmbientLight({ color: 0xffffff, intensity: 0.5 })

@@ -108,9 +108,9 @@ export class Car {
       if (this.keys.has('a')) this.model.rotation.y += turnSpeed * dt * 60
       if (this.keys.has('d')) this.model.rotation.y -= turnSpeed * dt * 60
 
-      if (this.keys.has('w')) {
+      if (this.keys.has('s')) {
         this.currentSpeed = Math.min(this.currentSpeed + acceleration * dt, maxSpeed)
-      } else if (this.keys.has('s')) {
+      } else if (this.keys.has('w')) {
         this.currentSpeed = Math.max(this.currentSpeed - deceleration * dt, -maxSpeed / 2)
       } else {
         const drag = friction * dt
@@ -129,8 +129,14 @@ export class Car {
       this.model.position.set(pos.x, pos.y - 0.5, pos.z)
 
       const moving = Math.abs(this.currentSpeed) > 0.1
-      if (moving && !this.model.player?.playing) this.model.player?.play('Wheels')
-      else if (!moving && this.model.player?.playing) this.model.player?.stop()
+      if (moving) {
+        if (this.model.player) {
+          this.model.player.getState('Wheels').animationSpeed = this.currentSpeed > 0 ? 1 : -1
+        }
+        if (!this.model.player?.playing) this.model.player?.play('Wheels')
+      } else if (!moving && this.model.player?.playing) {
+        this.model.player?.stop()
+      }
     })
   }
 }
