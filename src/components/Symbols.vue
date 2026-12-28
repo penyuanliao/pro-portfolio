@@ -1,10 +1,9 @@
 <script lang="ts">
 import { defineComponent } from "vue";
-import { Lock, Unlock } from "@element-plus/icons-vue";
 
 export default defineComponent({
   name: "Symbols",
-  components: { Unlock, Lock },
+  components: {  },
   inheritAttrs: false,
   props: {
     name: {
