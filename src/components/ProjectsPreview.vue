@@ -68,7 +68,7 @@ onUnmounted(() => {
           <ProjectCard
             class="shadow-xl transition-shadow hover:shadow-2xl"
             v-bind="project"
-            :index="index" />
+            :index="index"/>
         </div>
       </div>
     </div>

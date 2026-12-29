@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
+    "@gtm-support/vue-gtm": "^3.2.0",
     "@pixi/3d": "^0.2.1",
     "@tailwindcss/vite": "^4.3.0",
     "axios": "1.22.0",

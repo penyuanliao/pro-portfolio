@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 withDefaults(defineProps<{
-  title: string
-  description: string
-  tags: string[]
+  title?: string
+  description?: string
+  tags?: string[]
   index: number
   more: string
   link?: string

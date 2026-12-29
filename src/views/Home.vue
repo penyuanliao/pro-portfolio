@@ -11,7 +11,7 @@
       <div class="reveal-content">
         <h1 ref="title" class="mb-4 px-4 text-4xl font-bold opacity-0 md:text-6xl md:leading-tight">
           Hi, I'm
-          <span class="text-blue-500">Benson</span>
+          <span class="text-blue-500" @click="onClick">Benson</span>
           ,
           <br />
           A Full-Stack Programmer
@@ -33,7 +33,7 @@
       <PixiContainer :pixiApp="Pixi3DApp" />
     </section>
 
-    <ProjectsPreview :projects="projects" />
+<!--    <ProjectsPreview :projects="projects" />-->
 
     <section class="relative z-10 flex h-screen items-center justify-center">
       <div class="scroll-final text-center">
@@ -52,37 +52,38 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { Application, Container, Graphics } from 'pixi.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import ProjectsPreview from '@/components/ProjectsPreview.vue'
+// import ProjectsPreview from '@/components/ProjectsPreview.vue'
 // import PixiApp from '@/components/pixijs/PixiApp.ts'
 import Pixi3DApp from '@/components/pixijs/Pixi3DApp.ts'
 import PixiContainer from '@/components/pixijs/PixiContainer.vue'
+import { gtmManager } from '@/library/GtmManager.ts'
 
 // 註冊 ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
 
-const projects = [
-  {
-    title: 'Project 01',
-    description: 'A brief description of your amazing project and the technology used.',
-    tags: ['Vue 3', 'GSAP'],
-    more: 'Read More',
-    imageUrls: ['https://picsum.photos/seed/p1/800/600'],
-  },
-  {
-    title: 'Project 02',
-    description: 'Exploring the possibilities of WebGL and high-performance rendering.',
-    tags: ['PixiJS', 'TypeScript'],
-    more: 'Read More',
-    imageUrls: ['https://picsum.photos/seed/p2/800/600'],
-  },
-  {
-    title: 'Project 03',
-    description: 'Building scalable applications with a focus on user experience.',
-    tags: ['Tailwind', 'Vite'],
-    more: 'Read More',
-    imageUrls: ['https://picsum.photos/seed/p3/800/600'],
-  },
-]
+// const projects = [
+//   {
+//     title: 'Node.JS Server',
+//     description: '內建 RTSP 伺服器: 從FFmpeg或FMS串流建立Node.js串流輸出至Websocket.',
+//     tags: ['NodeJS', 'AMF', 'RTMP', 'MP4', 'H265'],
+//     more: 'Read More',
+//     imageUrls: ['https://picsum.photos/seed/p1/800/600'],
+//   },
+//   {
+//     title: 'Project 02',
+//     description: 'Exploring the possibilities of WebGL and high-performance rendering.',
+//     tags: ['PixiJS', 'TypeScript'],
+//     more: 'Read More',
+//     imageUrls: ['https://picsum.photos/seed/p2/800/600'],
+//   },
+//   {
+//     title: 'Project 03',
+//     description: 'Building scalable applications with a focus on user experience.',
+//     tags: ['Tailwind', 'Vite'],
+//     more: 'Read More',
+//     imageUrls: ['https://picsum.photos/seed/p3/800/600'],
+//   },
+// ]
 
 const pixiContainer2 = ref<HTMLElement | null>(null)
 const title = ref<HTMLElement | null>(null)
@@ -250,6 +251,16 @@ const setupGSAP = () => {
       scale: 0.8,
       opacity: 0,
     })
+  })
+}
+const onClick = () => {
+  gtmManager.trackEvent({
+    event: 'click',
+    category: 'category',
+    action: 'click',
+    label: 'My custom component trigger',
+    value: 5000,
+    noninteraction: false,
   })
 }
 

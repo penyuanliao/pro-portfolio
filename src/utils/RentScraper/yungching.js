@@ -3,7 +3,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import puppeteer from 'puppeteer-core'
 import ExcelJS from 'exceljs' // 引入 exceljs
-
+// npm exceljs
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
@@ -120,12 +120,10 @@ async function scrapeYungChing() {
 
       console.log(`[第 ${currentPage} 頁] 成功擷取 ${properties.length} 筆物件`)
       allProperties.push(...properties.filter(({title}) => {
-        if (
-          title.includes("1F") ||
+        return !(title.includes("1F") ||
           title.includes("2F") ||
-          title.includes("套房")
-        ) return false
-        return true
+          title.includes("套房"));
+
       }))
 
       hasNextPage = await page.evaluate(() => {
