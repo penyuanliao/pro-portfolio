@@ -61,12 +61,12 @@ class GtmManager {
       ...params
     };
     if (this.gtm) {
-      console.log('--->')
       this.gtm.trackEvent(eventParams);
     } else if (this.debug) {
       console.info(`[GtmManager]: ${ JSON.stringify(eventParams, null, '\t') }`);
     } else {
       console.warn("[GtmManager] GTM instance is not initialized.");
+      this.gtm = useGtm();
     }
   }
 }
