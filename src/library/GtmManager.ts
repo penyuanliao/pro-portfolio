@@ -17,6 +17,7 @@ class GtmManager {
 
 
   private constructor() {
+    this.gtm = useGtm();
     this.debug = import.meta.env.DEV;
   }
 
@@ -60,6 +61,7 @@ class GtmManager {
       ...params
     };
     if (this.gtm) {
+      console.log('-------->', eventParams)
       this.gtm.trackEvent(eventParams);
     } else if (this.debug) {
       console.info(`[GtmManager]: ${ JSON.stringify(eventParams, null, '\t') }`);
