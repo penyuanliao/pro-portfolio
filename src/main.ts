@@ -9,7 +9,6 @@ const pinia = createPinia()
 const app = createApp(App)
 app.use(pinia)
 app.use(router)
-app.mount('#app')
 
 const gtmOptions = {
   id: import.meta.env.VITE_GTM_ID, // 從 .env 檔案讀取 GTM ID
@@ -32,3 +31,5 @@ try {
     `)
   }
 }
+
+app.mount('#app')

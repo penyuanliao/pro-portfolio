@@ -17,7 +17,6 @@ class GtmManager {
 
 
   private constructor() {
-    this.gtm = useGtm();
     this.debug = import.meta.env.DEV;
   }
 
